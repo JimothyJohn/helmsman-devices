@@ -69,6 +69,38 @@ Everything a lookup matches on is under `identity`; everything a map needs
 is under `protocols`; everything a person wants to read is in the
 folder's README. A field nobody has checked is left out, not guessed.
 
+## Provenance of a vendor file
+
+A fact about a device comes from a vendor file, and the entry says which
+file, where it was read and when, so a changed file is noticed. Each file
+the entry leans on has one `[[sources]]` table (title, `sha256`, `where`)
+and, for an EDS or an IODD, the `file` table of `protocols.enip.eds` or
+`iodd` (name, size, `sha256`, `url`). Put these in `where`, in this order,
+separated by semicolons: the vendor's page for the device, the file's URL,
+the date it was read, and the page that states the terms of use, or
+`terms: none stated` when no page was readable. The hash is of the file a
+person downloaded on that date. No new key is needed for any of this.
+
+Worked example, the first row (Turck Li-Q25L, read 2026-11-24, no entry
+for the device exists yet):
+
+```toml
+[[sources]]
+title = "IODD IO-Link Li-Q25L (zip of IODD 1.0.1 files, dated 2010-12-22)"
+sha256 = "2493001ddf733e1670e923e9b70f1710e409933e8bdfd23da66d0fb0c75d104f"
+where = "page https://www.turck.us/en/product/IODD%20IO-Link%20Li-Q25L; file https://www.turck.us/attachment/IODD_IOL_LI-Q25L.zip; read 2026-11-24; terms: none stated"
+```
+
+The zip is 200141 bytes (downloaded again and hashed on 2026-11-29; the
+hash matched). The Li-Q25L IODDs are IODD 1.0.1 (namespace `http://www.io-link.com/IODD/2009/11`),
+which `scripts/iodd-draft.py` does not read: it reads 1.1 only. No terms of
+use for these files were readable on Turck's pages, so ask Turck in
+writing before fetching their files in bulk.
+
+Not built yet: a check that fails CI when a recorded hash changes, and a
+`read` date and `terms` URL as keys of their own (both need a schema
+change, so they wait for Nick's call).
+
 ## Categories
 
 `category` is where a device is listed: its table in
