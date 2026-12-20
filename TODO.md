@@ -84,6 +84,47 @@ Open items for the device library. The board (`/todo`) renders this file; an
       findings: 2026-11-25-bounty-1099-threshold-dco-cc0-device-data
       asked: 2026-11-25
 
+## From Wayfinder research (2026-12-20)
+
+- [ ] **Replace the DCO call with one README sentence and a pull-request checkbox** — GitHub's Terms of Service D.6 already license anything added to a repository that carries a licence notice under that licence, with the contributor warranting the right to do so, and this repo has a `LICENSE` (MIT). A DCO sign-off would not reach a vendor's register table, because its wording covers only the contributor's own work or work under an open source licence, so a sign-off on a copied table would be a false certification. The repo has no PR template and no CONTRIBUTING today. This supersedes the DCO half of the card above (`data-licence-dco`); the CC0 choice stays Nick's. Not legal advice. Confidence: medium.
+      result: README's Contributing section says contributions are MIT in, MIT out (quoting D.6), and `.github/pull_request_template.md` has the checkbox "facts retyped from a source I cite; no vendor table, file or text pasted"
+      model: sonnet
+      est: 30m
+      difficulty: low
+      id: contributor-terms-d6
+      source: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+      findings: 2026-12-16-devices-repo-no-contributor-terms-gh-tos-d6-covers-dco-does-not-reach-vendor-text
+      asked: 2026-12-20
+
+- [ ] **Say the library is not affiliated with any vendor, and keep names to plain text** — naming vendors and models in text is the safe way to identify a product; logos, "certified", "approved" or "partner" wording are what imply sponsorship. The README and CATALOG.md have no non-affiliation line today. Not legal advice. Confidence: low (the case law read is a golf-course case, not a catalogue case).
+      result: one non-affiliation line in README.md and CATALOG.md (CATALOG.md is generated: change its generator), and a "plain-text names, no logos, no endorsement words" rule in the Contributing section
+      model: sonnet
+      est: 30m
+      difficulty: low
+      id: non-affiliation-line
+      source: https://www.ca5.uscourts.gov/Opinions/pub/96/96-21102.CV0.wpd.pdf
+      findings: 2026-11-30-vendor-names-nominative-use-device-library
+      asked: 2026-12-20
+
+- [ ] **Remove the linked Phoenix Contact photo and add no photo without its terms** — Phoenix Contact's "Terms of Use for WORKS" (clause 3.3.2) allow its images and product data only as far as needed to distribute the user's own products. `devices/phoenix-contact/axl-f-bk-eip-ef/device.toml` has a `[device.photo]` that links and shows one. The other photo links' vendors have not been read. Not legal advice. Confidence: low (the vendor's web pages returned 403; the PDF of the terms was read).
+      result: `[device.photo]` removed from that entry and the gallery still builds (`build-index.py --check` and the tests pass); the Contributing section says a photo is added only with the vendor's image terms cited in the entry
+      model: sonnet
+      est: 30m
+      difficulty: low
+      id: phoenix-photo-remove
+      source: https://assets.phoenixcontact.com/file/10479e5a-a2ef-49ec-b119-771ecb9d8d30/media/original
+      findings: 2026-12-18-phoenix-works-terms-photo-hotlink-device-library
+      asked: 2026-12-20
+
+- [ ] **Treat Balluff IODDs like every other IO-Link vendor's: link and hash, from IODDfinder** — IODDfinder lists 1,424 Balluff IODDs (all APPROVED, 1,320 uploaded by Balluff's own systems), and its Terms of Use Clause 5.2 bar passing the files to third parties, free or paid. So the queue need not wait for someone to read Balluff's own click-through. This changes the IO-Link queue's order, not any file in the repo. Not legal advice; Clause 9 lets the portal change its terms. Confidence: medium.
+      options: drop the Balluff gate and queue Balluff in ordinary order, link and hash only | keep waiting for Balluff's own terms
+      recommend: drop the gate; the rule is already in `docs/intake.md` and applies unchanged
+      stakes: low
+      id: balluff-iodd-gate
+      source: https://ioddfinder.io-link.com/api/drivers?size=100&vendorName=Balluff
+      findings: 2026-12-20-balluff-iodds-on-ioddfinder-terms-apply
+      asked: 2026-12-20
+
 ## Library work
 
 - [x] **Hash the documents some channels lines were read from** — channels for Schneider PM5560, STB NIP2311, TM3BCEIP, TPRBCEIP, Siemens SENTRON PAC3200/4200, SINAMICS G120, IM 155-6 MF HF and SMC EX260/EX600 came from vendor pages found by search, not from a document in the entry's `[[sources]]`. PAC4200 and G120 were read from other editions than the entries name.
