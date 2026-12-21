@@ -90,6 +90,13 @@ send the pull request. Metadata and map
 lines in this repository are MIT licensed; the vendors' files keep their
 own terms.
 
+Contributions are MIT in, MIT out. GitHub's Terms of Service (section D.6)
+say: "Whenever you make a contribution to a repository containing notice of
+a license, you license your contribution under the same terms, and you agree
+that you have the right to license your contribution under those terms."
+Write the facts in your own words from a source you cite. Do not paste a
+vendor's register table, file or text into an entry.
+
 ## First publish
 
 `scripts/create-github-repo.sh` makes the first commit if there is none,
